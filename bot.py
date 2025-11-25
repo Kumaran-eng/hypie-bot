@@ -1,0 +1,15 @@
+import pandas as pd
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+import pickle
+df = pd.read_csv("dataset.csv")
+vectorizer = TfidfVectorizer()
+x = vectorizer.fit_transform(df['questions'])
+model = {
+    "vectorizer": vectorizer,
+    "x": x,
+    "answers": df['answers'].tolist(),
+    "questions":df['questions'].tolist()
+}
+pickle.dump(model, open("model.pkl", "wb"))
+print("Model trained and saved successfull as model.pkl")
